@@ -8,7 +8,7 @@ VERSION := 1.0.0
 
 # Kernel build directory
 KDIR ?= /lib/modules/$(shell uname -r)/build
-PWD := $(shell pwd)
+PWD := $(CURDIR)
 
 # Module object files
 obj-m += $(MODULE_NAME).o

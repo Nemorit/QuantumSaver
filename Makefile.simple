@@ -1,0 +1,15 @@
+obj-m += qdk.o
+qdk-objs := kernel_module/qdk_core.o \
+           kernel_module/syscall_filter.o \
+           kernel_module/hw_validator.o \
+           rbac_engine/rbac_core.o \
+           db_guardian/db_filter.o \
+           quantum_crypto/qcrypto.o
+
+all:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
+
+clean:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
+
+.PHONY: all clean
